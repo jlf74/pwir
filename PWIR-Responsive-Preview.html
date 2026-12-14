@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PWIR · Предпросмотр экранов</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      block-size: 100dvh;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      background: #eae3db;
+      color: #281e1a;
+      font: 14px/1.45 system-ui, sans-serif;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      padding: 10px 12px;
+      background: #f6f1eb;
+      border-bottom: 1px solid #d5c9bb;
+    }
+    select, button {
+      font: inherit;
+      color: inherit;
+      background: #fffaf5;
+      border: 1px solid #aa9788;
+      border-radius: 4px;
+      padding: 7px 8px;
+      min-block-size: 36px;
+      max-inline-size: 100%;
+    }
+    main {
+      min-inline-size: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .viewport { position: relative; overflow: hidden; background: #310a0f; }
+    iframe { position: absolute; inset: 0; display: block; border: 0; transform-origin: top left; }
+  </style>
+</head>
+<body>
+  <header>
+    <label for="device">Экран</label>
+    <select id="device">
+      <option value="390x844">Телефон · 390 × 844 px</option>
+      <option value="320x700">Компактный телефон · 320 × 700 px</option>
+      <option value="360x800">Узкий телефон · 360 × 800 px</option>
+      <option value="430x932">Широкий телефон · 430 × 932 px</option>
+      <option value="844x390">Телефон горизонтально · 844 × 390 px</option>
+      <option value="768x1024">Планшет · 768 × 1024 px</option>
+      <option value="820x1180">Большой планшет · 820 × 1180 px</option>
+      <option value="1024x768">Планшет горизонтально · 1024 × 768 px</option>
+      <option value="1920x1080">Десктоп · 1920 × 1080 px</option>
+      <option value="2580x1440">Широкий десктоп · 2580 × 1440 px</option>
+    </select>
+    <button id="replay-entry" type="button">Показать заставку</button>
+  </header>
+  <main>
+    <div class="viewport">
+      <iframe title="Кликабельный макет PWIR" src="PWIR-Website-Mockup-Responsive.html"></iframe>
+    </div>
+  </main>
+  <script>
+    const device = document.getElementById("device");
+    const stage = document.querySelector("main");
+    const viewport = stage.querySelector(".viewport");
+    const site = viewport.querySelector("iframe");
+
+    function fitDevice() {
+      const [width, height] = device.value.split("x").map(Number);
+      const scale = Math.min(1, (stage.clientWidth - 12) / width, (stage.clientHeight - 12) / height);
+      site.style.width = width + "px";
+      site.style.height = height + "px";
+      site.style.transform = "scale(" + scale + ")";
+      viewport.style.width = width * scale + "px";
+      viewport.style.height = height * scale + "px";
+    }
+
+    document.getElementById("replay-entry").addEventListener("click", () => {
+      site.src = "PWIR-Website-Mockup-Responsive.html?show-entry=" + Date.now();
+    });
+    device.addEventListener("change", fitDevice);
+    new ResizeObserver(fitDevice).observe(stage);
+    fitDevice();
+  </script>
+</body>
+</html>
