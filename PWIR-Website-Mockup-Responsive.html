@@ -300,9 +300,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       const root = document.documentElement;
       const start = performance.now();
+      const handset = matchMedia("(max-width: 760px), (max-height: 500px) and (max-width: 950px)").matches;
+      const minimumEntryMs = handset ? 2200 : 1750;
       root.classList.add("has-page-entry", "is-entering");
       const finish = () => root.classList.remove("is-entering");
-      const timeout = setTimeout(finish, 2000);
+      const timeout = setTimeout(finish, 3600);
       let pageReady = false;
       let shimmerFinished = false;
 
@@ -311,7 +313,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         setTimeout(() => {
           clearTimeout(timeout);
           finish();
-        }, Math.max(0, 1280 - (performance.now() - start)));
+        }, Math.max(0, minimumEntryMs - (performance.now() - start)));
       };
 
       window.addEventListener("load", () => {
@@ -1809,6 +1811,11 @@ dialog.panel:is(.story-panel, .founder-panel) {
     mask: var(--page-entry-mark) center / contain no-repeat;
   }
 }
+
+.panel h2[tabindex="-1"]:focus { outline: none; }
+.close-panel { font-size: 22px; color: var(--panel-ink, var(--ink)); opacity: .7; }
+.close-panel:is(:hover, :focus-visible) { opacity: 1; }
+.close-panel:focus-visible { outline-width: 1px; outline-offset: -6px; border-radius: 50%; }
 </style>
 </head>
 <body class="home-page has-scroll-header" data-popup-theme="wine">
@@ -2170,7 +2177,7 @@ dialog.panel:is(.story-panel, .founder-panel) {
       <button class="close-panel" type="button" data-close-panel aria-label="Close">×</button>
       <div class="panel-content" tabindex="0">
         <h2 id="private-enquiry-heading">Request a private conversation</h2>
-        <p class="enquiry-intro">Tell us briefly what you’d like to discuss so we can prepare for a confidential conversation.</p>
+        <p class="enquiry-intro">Tell us briefly what you’d like to discuss. This preview does not send enquiries.</p>
         <form class="enquiry" method="dialog" novalidate aria-describedby="enquiry-privacy">
           <div class="enquiry-field">
             <label for="enquiry-name">Name</label>
@@ -2198,8 +2205,7 @@ dialog.panel:is(.story-panel, .founder-panel) {
       <button class="close-panel" type="button" data-close-panel aria-label="Close">×</button>
       <div class="panel-content" tabindex="0">
         <h2 id="enquiry-confirmation-heading">Thank you for your enquiry</h2>
-        <p>We’ve received your message and will be in touch shortly.</p>
-        <p class="confirmation-preview">Prototype preview. No message was sent.</p>
+        <p class="confirmation-preview">This was a preview. No enquiry was sent.</p>
         <button class="action button" type="button" data-close-panel autofocus>Back to site <span aria-hidden="true">→</span></button>
       </div>
     </dialog>
@@ -2263,6 +2269,13 @@ function panelForHash(hash) {
 }
 
 function showPanel(panel) {
+  if (!panel.querySelector("[autofocus]")) {
+    const heading = panel.querySelector("h2");
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.autofocus = true;
+    }
+  }
   panel.showModal();
   panel.querySelector(".panel-content")?.scrollTo(0, 0);
 }
