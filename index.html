@@ -1019,11 +1019,9 @@ dialog.panel[data-popup-theme="cream"] {
 }
 .hero {
   min-height: calc(100svh + var(--hero-bleed));
-  min-height: calc(100dvh + var(--hero-bleed));
 }
 .hero-signature {
-  position: sticky;
-  inset-block-end: calc(var(--hero-line-offset) - var(--hero-mark-half-height));
+  position: static;
   margin-block-end: calc(var(--hero-line-offset) + var(--hero-bleed) - var(--hero-mark-half-height));
   padding-block-end: 0;
 }
@@ -1833,6 +1831,18 @@ dialog.panel:is(.story-panel, .founder-panel) {
 @media screen and (min-width: 761px) and (max-width: 900px) and (orientation: portrait) {
   .founder-feature:not(.is-framed) .founder-media { min-height: 425px; }
   .founder-feature.is-framed .copy { padding-block: 0; }
+}
+
+:root { --content-section-space: var(--section-space); }
+:is(.pillars, .expertise, .site-footer:has(.company-details)),
+:is(.firm-split, .contact-split) .copy {
+  padding-block: var(--content-section-space);
+}
+@media screen and (max-width: 760px), screen and (max-width: 900px) and (orientation: portrait) {
+  :root { --content-section-space: calc(var(--section-space) + 10px); }
+  :is(.about-split, .founder-feature:not(.is-framed), .purpose-split) .copy {
+    padding-block: var(--content-section-space);
+  }
 }
 </style>
 </head>
