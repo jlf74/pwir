@@ -1816,6 +1816,24 @@ dialog.panel:is(.story-panel, .founder-panel) {
 .close-panel { font-size: 22px; color: var(--panel-ink, var(--ink)); opacity: .7; }
 .close-panel:is(:hover, :focus-visible) { opacity: 1; }
 .close-panel:focus-visible { outline-width: 1px; outline-offset: -6px; border-radius: 50%; }
+
+@media screen and (max-width: 760px), screen and (max-width: 900px) and (orientation: portrait) {
+  :is(.about-split, .founder-feature, .purpose-split) .copy {
+    padding-block: calc(var(--section-space) + 10px);
+  }
+  :is(.about-split, .purpose-split) .split-media {
+    min-height: clamp(272px, calc(75vw + 22px), 445px);
+  }
+}
+@media screen and (max-width: 760px) {
+  .founder-feature:not(.is-framed) .founder-media { aspect-ratio: 1 / 1.06; }
+  .founder-feature.is-framed .copy { padding-block: 0; }
+  .founder-feature.is-framed { padding-block: clamp(66px, 11vw, 90px); }
+}
+@media screen and (min-width: 761px) and (max-width: 900px) and (orientation: portrait) {
+  .founder-feature:not(.is-framed) .founder-media { min-height: 425px; }
+  .founder-feature.is-framed .copy { padding-block: 0; }
+}
 </style>
 </head>
 <body class="home-page has-scroll-header" data-popup-theme="wine">
