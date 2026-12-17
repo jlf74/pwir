@@ -1261,7 +1261,7 @@ dialog.panel:is(.enquiry-panel, .story-panel, .founder-panel) {
   --confirmation-padding: clamp(26px, 4.25vw, 52px);
   padding: max(42px, var(--confirmation-padding)) var(--confirmation-padding) var(--confirmation-padding);
 }
-.enquiry-confirmation h2 { margin: 0; }
+.enquiry-confirmation h2 { margin: 0 0 .4em; }
 .enquiry-confirmation .button { margin-block-start: 1.3em; }
 
 @media (max-width: 560px) and (max-height: 630px) {
@@ -2358,10 +2358,11 @@ body { padding-bottom: var(--cookie-height, 0px); }
         </form>
       </div>
     </dialog>
-    <dialog class="panel enquiry-confirmation" id="enquiry-confirmation" aria-labelledby="enquiry-confirmation-heading" data-section="contact">
+    <dialog class="panel enquiry-confirmation" id="enquiry-confirmation" aria-labelledby="enquiry-confirmation-heading" aria-describedby="enquiry-confirmation-message" data-section="contact">
       <button class="close-panel" type="button" data-close-panel aria-label="Close">×</button>
       <div class="panel-content" tabindex="0">
-        <h2 id="enquiry-confirmation-heading">Thank you for your enquiry</h2>
+        <h2 id="enquiry-confirmation-heading">Thank you for your enquiry.</h2>
+        <p id="enquiry-confirmation-message">We will be in touch shortly.</p>
         <button class="action button" type="button" data-close-panel autofocus>Back to site <span aria-hidden="true">→</span></button>
       </div>
     </dialog>
