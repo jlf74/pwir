@@ -954,7 +954,7 @@ dialog.panel[data-popup-theme="cream"] {
 
 
 @media (min-width: 761px) {
-  .firm-split .split-media { min-height: clamp(382px, 42vw, 710px); }
+  :is(.firm-split, .purpose-split) .split-media { min-height: clamp(382px, 42vw, 710px); }
   .contact-split .split-media { min-height: clamp(390px, 43vw, 730px); }
   .site-footer .footer-nav {
     justify-content: flex-end;
@@ -1001,14 +1001,27 @@ dialog.panel[data-popup-theme="cream"] {
 }
 .hero-signature img { width: var(--hero-mark-width); }
 
-.purpose-split .purpose-media {
+/* The original covers the centre. The extension supplies just sky and river.
+   Both layers share one coordinate system when the viewport crops the edges. */
+.purpose-media { background: var(--cream); }
+.mosaic-art {
+  position: absolute;
   width: 100%;
-  min-height: 0;
-  aspect-ratio: 1;
-  align-self: center;
-  background: var(--cream);
+  min-height: 100%;
+  aspect-ratio: 1.55;
+  top: 38%;
+  transform: translateY(-38%);
 }
-.purpose-media > img:first-child { object-fit: contain; }
+.mosaic-extension { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mosaic-original {
+  position: absolute;
+  top: 10.5%;
+  left: calc(-16 / 1568 * 100%);
+  width: calc(1600 / 1568 * 100%);
+  max-width: none;
+  height: 68.55%;
+  mask-image: linear-gradient(transparent 2.45%, #000 4.6%, #000 93%, transparent 96.85%);
+}
 
 
 
@@ -1431,6 +1444,7 @@ dialog.panel:is(.story-panel, .founder-panel) {
 }
 
 @media screen and (min-width: 2200px) {
+  .purpose-split .purpose-media { min-height: max(710px, 26vw); }
   .split {
     --split-inset: clamp(68px, calc((100vw - 2000px) / 3.7), 150px);
   }
@@ -1809,6 +1823,11 @@ dialog.panel:is(.story-panel, .founder-panel) {
   :is(.about-split, .founder-feature:not(.is-framed), .purpose-split) .copy {
     padding-block: var(--content-section-space);
   }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .split.purpose-split .copy { padding-block: 6vw; }
+  .purpose-split .purpose-media { min-height: 44vw; }
 }
 
 /* The hero image includes its colour treatment so the window follows the crop. */
