@@ -1239,7 +1239,6 @@ dialog.panel:is(.enquiry-panel, .story-panel, .founder-panel) {
   --confirmation-padding: clamp(26px, 4.25vw, 52px);
   padding: max(42px, var(--confirmation-padding)) var(--confirmation-padding) var(--confirmation-padding);
 }
-.enquiry-confirmation .eyebrow { color: var(--gold); }
 .enquiry-confirmation h2 { margin: 0 0 .4em; text-wrap: balance; }
 .enquiry-confirmation .button {
   margin-block-start: var(--body-space);
@@ -2300,9 +2299,8 @@ body { padding-bottom: var(--cookie-height, 0px); }
     <dialog class="panel enquiry-confirmation" id="enquiry-confirmation" aria-labelledby="enquiry-confirmation-heading" aria-describedby="enquiry-confirmation-message" data-section="contact">
       <button class="close-panel" type="button" data-close-panel aria-label="Close">×</button>
       <div class="panel-content" tabindex="0">
-        <p class="eyebrow">Enquiry received</p>
-        <h2 id="enquiry-confirmation-heading">Thank you for your trust</h2>
-        <p id="enquiry-confirmation-message">We will be in touch personally within two business days. Everything you share with us is treated in strict confidence.</p>
+        <h2 id="enquiry-confirmation-heading">Thank you for your enquiry.</h2>
+        <p id="enquiry-confirmation-message">We will be in touch shortly.</p>
         <button class="action button" type="button" data-close-panel autofocus>Close</button>
       </div>
     </dialog>
